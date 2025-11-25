@@ -1,11 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('Angular-Message-App');
+export class AppComponent {
+  displayedMessage = 'Hello World';
+
+  updateMessage(newMessage: string): void {
+    this.displayedMessage = newMessage.trim() || 'Hello World';
+  }
 }
+
